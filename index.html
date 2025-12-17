@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn English Verbs</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    html, body, .main-wrapper {
+      height: 100%;
+      width: 100%;
+    }
+
+    .main-wrapper {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+      overflow-y: auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 0 0 1rem 0;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      margin: 0 0 1.5rem 0;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    .language-switcher {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .language-btn {
+      padding: 0.9rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 3px solid white;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .language-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .language-btn.active {
+      background: white;
+      color: #6366f1;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .hero-instruction {
+      background: rgba(255,255,255,0.25);
+      padding: 1rem 2.5rem;
+      border-radius: 35px;
+      display: inline-block;
+      font-size: 1.1rem;
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .stats-bar {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .stats-badge {
+      background: rgba(255,255,255,0.25);
+      color: white;
+      padding: 0.9rem 2.5rem;
+      border-radius: 30px;
+      display: inline-block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .category-tab {
+      padding: 0.85rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 3px solid white;
+      border-radius: 35px;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-tab:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .category-tab.active {
+      background: white;
+      color: #6366f1;
+    }
+
+    .section-group {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      color: white;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .verbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.3rem;
+      padding: 2rem;
+      background: rgba(255,255,255,0.12);
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .verb-item {
+      background: white;
+      border-radius: 18px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      position: relative;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .verb-item:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .verb-item:active {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .emoji-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.8rem;
+      animation: emojiPop 0.5s ease;
+    }
+
+    @keyframes emojiPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .verb-item:hover .emoji-icon {
+      animation: emojiPop 0.5s ease infinite;
+    }
+
+    .verb-label-en {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6366f1;
+      margin-bottom: 0.3rem;
+    }
+
+    .verb-label-id {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .audio-indicator {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      background: #6366f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.4);
+    }
+
+    .audio-indicator.active {
+      opacity: 1;
+      animation: audioPulse 0.8s ease infinite;
+    }
+
+    @keyframes audioPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .audio-indicator::before {
+      content: '🔊';
+      font-size: 1rem;
+    }
+
+    .footer-section {
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    .footer-brand {
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.4);
+      letter-spacing: 5px;
+      background: rgba(255,255,255,0.25);
+      padding: 1.3rem 3rem;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .main-wrapper {
+        padding: 1.5rem 1rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .language-switcher {
+        gap: 0.8rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .language-btn {
+        font-size: 0.95rem;
+        padding: 0.75rem 1.8rem;
+      }
+
+      .hero-instruction {
+        font-size: 0.95rem;
+        padding: 0.8rem 2rem;
+      }
+
+      .stats-badge {
+        font-size: 0.95rem;
+        padding: 0.75rem 2rem;
+      }
+
+      .tabs-container {
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+      }
+
+      .category-tab {
+        font-size: 0.85rem;
+        padding: 0.7rem 1.3rem;
+        border-width: 2px;
+      }
+
+      .section-group {
+        margin-bottom: 2.5rem;
+      }
+
+      .section-header {
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .verbs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .verb-item {
+        padding: 1.2rem 0.8rem;
+        min-height: 140px;
+        border-radius: 15px;
+      }
+
+      .emoji-icon {
+        font-size: 3.2rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .verb-label-en {
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .verb-label-id {
+        font-size: 0.75rem;
+      }
+
+      .audio-indicator {
+        width: 32px;
+        height: 32px;
+        top: 10px;
+        right: 10px;
+      }
+
+      .audio-indicator::before {
+        font-size: 0.9rem;
+      }
+
+      .footer-section {
+        padding: 2.5rem 1rem 1.5rem 1rem;
+        margin-top: 2.5rem;
+      }
+
+      .footer-brand {
+        font-size: 1.5rem;
+        letter-spacing: 4px;
+        padding: 1rem 2.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .language-btn {
+        font-size: 0.85rem;
+        padding: 0.65rem 1.5rem;
+      }
+
+      .hero-instruction {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.5rem;
+      }
+
+      .category-tab {
+        font-size: 0.8rem;
+        padding: 0.6rem 1.1rem;
+      }
+
+      .verbs-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        padding: 1.2rem;
+      }
+
+      .verb-item {
+        padding: 1rem 0.6rem;
+        min-height: 130px;
+      }
+
+      .emoji-icon {
+        font-size: 2.8rem;
+      }
+
+      .verb-label-en {
+        font-size: 0.78rem;
+      }
+
+      .verb-label-id {
+        font-size: 0.7rem;
+      }
+
+      .footer-brand {
+        font-size: 1.3rem;
+        letter-spacing: 3px;
+        padding: 0.9rem 2rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <main class="main-wrapper">
+   <div class="container">
+    <header class="hero-section">
+     <h1 class="hero-title" id="app-title">📚 Learn English Verbs</h1>
+     <p class="hero-subtitle" id="subtitle-text">Click on any verb to hear its pronunciation!</p>
+     <div class="language-switcher"><button class="language-btn active" data-lang="en"> <span>🇬🇧</span> <span>English</span> </button> <button class="language-btn" data-lang="id"> <span>🇮🇩</span> <span>Indonesian</span> </button>
+     </div>
+     <div class="hero-instruction" id="instruction-text">
+      🎯 Choose a category below
+     </div>
+    </header>
+    <div class="stats-bar">
+     <div class="stats-badge" id="stats-display">
+      Total: 500+ Verbs
+     </div>
+    </div>
+    <nav class="tabs-container"><button class="category-tab active" data-category="all">🌟 All Verbs</button> <button class="category-tab" data-category="daily">🏠 Daily Activities</button> <button class="category-tab" data-category="movement">🏃 Movement &amp; Sports</button> <button class="category-tab" data-category="communication">💬 Communication</button> <button class="category-tab" data-category="emotion">😊 Emotions</button> <button class="category-tab" data-category="work">💼 Work &amp; Study</button> <button class="category-tab" data-category="food">🍳 Food &amp; Cooking</button>
+    </nav>
+    <div id="main-content"></div>
+    <footer class="footer-section">
+     <div class="footer-brand" id="footer-text">
+      MATHNOLOGY
+     </div>
+    </footer>
+   </div>
+  </main>
+  <script>
+    const defaultConfig = {
+      app_title: "📚 Learn English Verbs",
+      subtitle_text: "Click on any verb to hear its pronunciation!",
+      instruction_text: "🎯 Choose a category below",
+      footer_text: "MATHNOLOGY",
+      background_color: "#6366f1",
+      accent_color: "#d946ef",
+      card_color: "#ffffff",
+      text_color: "#6366f1",
+      button_color: "#6366f1",
+      font_family: "Inter"
+    };
+
+    const verbsData = {
+      daily: [
+        { emoji: '🏃', en: 'Run', id: 'Berlari' },
+        { emoji: '🚶', en: 'Walk', id: 'Berjalan' },
+        { emoji: '🛌', en: 'Sleep', id: 'Tidur' },
+        { emoji: '😴', en: 'Yawn', id: 'Menguap' },
+        { emoji: '🍽️', en: 'Eat', id: 'Makan' },
+        { emoji: '🥤', en: 'Drink', id: 'Minum' },
+        { emoji: '🧼', en: 'Wash', id: 'Mencuci' },
+        { emoji: '🧹', en: 'Clean', id: 'Membersihkan' },
+        { emoji: '🪥', en: 'Brush', id: 'Menyikat' },
+        { emoji: '🚿', en: 'Shower', id: 'Mandi' },
+        { emoji: '👔', en: 'Dress', id: 'Berpakaian' },
+        { emoji: '👕', en: 'Wear', id: 'Memakai' },
+        { emoji: '💇', en: 'Cut Hair', id: 'Memotong Rambut' },
+        { emoji: '💅', en: 'Polish', id: 'Memoles' },
+        { emoji: '🪮', en: 'Comb', id: 'Menyisir' },
+        { emoji: '⏰', en: 'Wake Up', id: 'Bangun' },
+        { emoji: '🛏️', en: 'Rest', id: 'Beristirahat' },
+        { emoji: '🧺', en: 'Fold', id: 'Melipat' },
+        { emoji: '🧽', en: 'Scrub', id: 'Menggosok' },
+        { emoji: '🧴', en: 'Apply', id: 'Mengoleskan' },
+        { emoji: '🪒', en: 'Shave', id: 'Bercukur' },
+        { emoji: '🧖', en: 'Bathe', id: 'Berendam' },
+        { emoji: '💄', en: 'Make Up', id: 'Berdandan' },
+        { emoji: '👗', en: 'Change Clothes', id: 'Ganti Baju' },
+        { emoji: '🧦', en: 'Put On Socks', id: 'Memakai Kaos Kaki' },
+        { emoji: '👞', en: 'Put On Shoes', id: 'Memakai Sepatu' },
+        { emoji: '🪞', en: 'Look in Mirror', id: 'Bercermin' },
+        { emoji: '🧻', en: 'Wipe', id: 'Menyeka' },
+        { emoji: '🪣', en: 'Mop', id: 'Mengepel' },
+        { emoji: '🧺', en: 'Do Laundry', id: 'Mencuci Pakaian' },
+        { emoji: '🪡', en: 'Sew', id: 'Menjahit' },
+        { emoji: '🧵', en: 'Stitch', id: 'Merajut' },
+        { emoji: '🧷', en: 'Pin', id: 'Menyematkan' },
+        { emoji: '🗑️', en: 'Throw Away', id: 'Membuang' },
+        { emoji: '♻️', en: 'Recycle', id: 'Mendaur Ulang' },
+        { emoji: '🧯', en: 'Extinguish', id: 'Memadamkan' },
+        { emoji: '🔦', en: 'Shine Light', id: 'Menyinari' },
+        { emoji: '🕯️', en: 'Light Candle', id: 'Menyalakan Lilin' },
+        { emoji: '💡', en: 'Turn On Light', id: 'Menyalakan Lampu' },
+        { emoji: '🔌', en: 'Plug In', id: 'Mencolok Listrik' },
+        { emoji: '🔋', en: 'Charge', id: 'Mengisi Daya' },
+        { emoji: '🪫', en: 'Drain Battery', id: 'Menguras Baterai' },
+        { emoji: '🔑', en: 'Lock', id: 'Mengunci' },
+        { emoji: '🗝️', en: 'Unlock', id: 'Membuka Kunci' },
+        { emoji: '🚪', en: 'Open Door', id: 'Membuka Pintu' },
+        { emoji: '🪟', en: 'Open Window', id: 'Membuka Jendela' },
+        { emoji: '🛎️', en: 'Ring Bell', id: 'Membunyikan Bel' },
+        { emoji: '🔔', en: 'Ring', id: 'Berdering' },
+        { emoji: '📱', en: 'Use Phone', id: 'Menggunakan Telepon' },
+        { emoji: '⌚', en: 'Check Time', id: 'Melihat Jam' },
+        { emoji: '🧸', en: 'Play with Toys', id: 'Bermain Mainan' },
+        { emoji: '🛋️', en: 'Sit Down', id: 'Duduk' },
+        { emoji: '🪑', en: 'Stand Up', id: 'Berdiri' },
+        { emoji: '🚽', en: 'Use Toilet', id: 'Menggunakan Toilet' },
+        { emoji: '🪥', en: 'Rinse', id: 'Berkumur' },
+        { emoji: '🧴', en: 'Moisturize', id: 'Melembabkan' },
+        { emoji: '🪮', en: 'Style Hair', id: 'Menata Rambut' },
+        { emoji: '👃', en: 'Blow Nose', id: 'Mengeluarkan Ingus' },
+        { emoji: '🩹', en: 'Bandage', id: 'Membalut' },
+        { emoji: '💊', en: 'Take Medicine', id: 'Minum Obat' },
+        { emoji: '🌡️', en: 'Check Temperature', id: 'Memeriksa Suhu' }
+      ],
+      movement: [
+        { emoji: '🤸', en: 'Jump', id: 'Melompat' },
+        { emoji: '🏊', en: 'Swim', id: 'Berenang' },
+        { emoji: '🚴', en: 'Ride', id: 'Mengendarai' },
+        { emoji: '🧗', en: 'Climb', id: 'Memanjat' },
+        { emoji: '💃', en: 'Dance', id: 'Menari' },
+        { emoji: '🤾', en: 'Throw', id: 'Melempar' },
+        { emoji: '✋', en: 'Wave', id: 'Melambai' },
+        { emoji: '👏', en: 'Clap', id: 'Bertepuk Tangan' },
+        { emoji: '🤜', en: 'Punch', id: 'Meninju' },
+        { emoji: '🦵', en: 'Kick', id: 'Menendang' },
+        { emoji: '🙆', en: 'Stretch', id: 'Meregangkan' },
+        { emoji: '🧘', en: 'Meditate', id: 'Bermeditasi' },
+        { emoji: '🏋️', en: 'Lift', id: 'Mengangkat' },
+        { emoji: '🤺', en: 'Fight', id: 'Bertarung' },
+        { emoji: '⚽', en: 'Play Soccer', id: 'Main Sepakbola' },
+        { emoji: '🏀', en: 'Play Basketball', id: 'Main Basket' },
+        { emoji: '🎾', en: 'Play Tennis', id: 'Main Tenis' },
+        { emoji: '🏐', en: 'Play Volleyball', id: 'Main Voli' },
+        { emoji: '⛷️', en: 'Ski', id: 'Bermain Ski' },
+        { emoji: '🏄', en: 'Surf', id: 'Berselancar' },
+        { emoji: '🤿', en: 'Dive', id: 'Menyelam' },
+        { emoji: '🚣', en: 'Row', id: 'Mendayung' },
+        { emoji: '🏇', en: 'Ride Horse', id: 'Berkuda' },
+        { emoji: '🤼', en: 'Wrestle', id: 'Bergulat' },
+        { emoji: '🥊', en: 'Box', id: 'Bertinju' },
+        { emoji: '🏃‍♀️', en: 'Jog', id: 'Jogging' },
+        { emoji: '🤸‍♂️', en: 'Flip', id: 'Berputar' },
+        { emoji: '🧗‍♀️', en: 'Rock Climb', id: 'Panjat Tebing' },
+        { emoji: '🚵', en: 'Mountain Bike', id: 'Bersepeda Gunung' },
+        { emoji: '🛹', en: 'Skate', id: 'Bermain Skateboard' },
+        { emoji: '🤾‍♂️', en: 'Dribble', id: 'Menggiring Bola' },
+        { emoji: '⛹️', en: 'Bounce Ball', id: 'Memantulkan Bola' },
+        { emoji: '🏌️', en: 'Play Golf', id: 'Main Golf' },
+        { emoji: '🏏', en: 'Play Cricket', id: 'Main Kriket' },
+        { emoji: '🏒', en: 'Play Hockey', id: 'Main Hoki' },
+        { emoji: '🏸', en: 'Play Badminton', id: 'Main Bulu Tangkis' },
+        { emoji: '🥏', en: 'Throw Frisbee', id: 'Melempar Frisbee' },
+        { emoji: '🪁', en: 'Fly Kite', id: 'Menerbangkan Layang-layang' },
+        { emoji: '🎯', en: 'Aim', id: 'Membidik' },
+        { emoji: '🏹', en: 'Shoot Arrow', id: 'Memanah' },
+        { emoji: '🎣', en: 'Fish', id: 'Memancing' },
+        { emoji: '⛳', en: 'Putt', id: 'Memasukkan Bola Golf' },
+        { emoji: '🎳', en: 'Bowl', id: 'Bermain Bowling' },
+        { emoji: '🎱', en: 'Play Pool', id: 'Main Biliar' },
+        { emoji: '🪀', en: 'Play Yoyo', id: 'Main Yoyo' },
+        { emoji: '🤹', en: 'Juggle', id: 'Juggling' },
+        { emoji: '🧗‍♂️', en: 'Scale', id: 'Memanjat' },
+        { emoji: '🏂', en: 'Snowboard', id: 'Main Snowboard' },
+        { emoji: '🛷', en: 'Sled', id: 'Meluncur dengan Kereta Salju' },
+        { emoji: '⛸️', en: 'Ice Skate', id: 'Main Sepatu Es' },
+        { emoji: '🛼', en: 'Roller Skate', id: 'Main Sepatu Roda' },
+        { emoji: '🏋️‍♀️', en: 'Weightlift', id: 'Angkat Beban' },
+        { emoji: '🤸‍♀️', en: 'Cartwheel', id: 'Berputar Roda' },
+        { emoji: '🤾‍♀️', en: 'Pass Ball', id: 'Mengoper Bola' },
+        { emoji: '🧗', en: 'Hike', id: 'Mendaki' },
+        { emoji: '🚶‍♂️', en: 'Stroll', id: 'Berjalan Santai' },
+        { emoji: '🏃‍♂️', en: 'Sprint', id: 'Berlari Cepat' },
+        { emoji: '🤺', en: 'Fence', id: 'Bermain Anggar' },
+        { emoji: '🥋', en: 'Practice Martial Arts', id: 'Latihan Bela Diri' },
+        { emoji: '🏊‍♀️', en: 'Float', id: 'Mengambang' }
+      ],
+      communication: [
+        { emoji: '🗣️', en: 'Speak', id: 'Berbicara' },
+        { emoji: '👂', en: 'Listen', id: 'Mendengar' },
+        { emoji: '👀', en: 'See', id: 'Melihat' },
+        { emoji: '📖', en: 'Read', id: 'Membaca' },
+        { emoji: '✍️', en: 'Write', id: 'Menulis' },
+        { emoji: '📞', en: 'Call', id: 'Menelepon' },
+        { emoji: '💬', en: 'Chat', id: 'Mengobrol' },
+        { emoji: '📧', en: 'Email', id: 'Mengirim Email' },
+        { emoji: '📨', en: 'Send', id: 'Mengirim' },
+        { emoji: '📬', en: 'Receive', id: 'Menerima' },
+        { emoji: '🙋', en: 'Ask', id: 'Bertanya' },
+        { emoji: '💁', en: 'Answer', id: 'Menjawab' },
+        { emoji: '🤫', en: 'Whisper', id: 'Berbisik' },
+        { emoji: '📢', en: 'Announce', id: 'Mengumumkan' },
+        { emoji: '🗨️', en: 'Discuss', id: 'Berdiskusi' },
+        { emoji: '🙏', en: 'Pray', id: 'Berdoa' },
+        { emoji: '🎤', en: 'Sing', id: 'Menyanyi' },
+        { emoji: '📣', en: 'Shout', id: 'Berteriak' },
+        { emoji: '🤐', en: 'Be Quiet', id: 'Diam' },
+        { emoji: '👁️', en: 'Look', id: 'Melihat' },
+        { emoji: '👃', en: 'Smell', id: 'Mencium' },
+        { emoji: '👅', en: 'Taste', id: 'Mengecap' },
+        { emoji: '✊', en: 'Greet', id: 'Menyapa' },
+        { emoji: '👋', en: 'Say Goodbye', id: 'Mengucapkan Selamat Tinggal' },
+        { emoji: '🫱', en: 'Touch', id: 'Menyentuh' },
+        { emoji: '🤝', en: 'Shake Hands', id: 'Berjabat Tangan' },
+        { emoji: '👍', en: 'Agree', id: 'Setuju' },
+        { emoji: '👎', en: 'Disagree', id: 'Tidak Setuju' },
+        { emoji: '🤷', en: 'Shrug', id: 'Mengangkat Bahu' },
+        { emoji: '🙌', en: 'Celebrate', id: 'Merayakan' },
+        { emoji: '👐', en: 'Open Hands', id: 'Membuka Tangan' },
+        { emoji: '🙏', en: 'Thank', id: 'Berterima Kasih' },
+        { emoji: '🤲', en: 'Request', id: 'Memohon' },
+        { emoji: '✋', en: 'Stop', id: 'Berhenti' },
+        { emoji: '👌', en: 'Approve', id: 'Menyetujui' },
+        { emoji: '✌️', en: 'Peace Sign', id: 'Memberi Tanda Damai' },
+        { emoji: '🤞', en: 'Hope', id: 'Berharap' },
+        { emoji: '🤟', en: 'Love Sign', id: 'Tanda Cinta' },
+        { emoji: '🫰', en: 'Snap Fingers', id: 'Menjentikkan Jari' },
+        { emoji: '👊', en: 'Fist Bump', id: 'Adu Kepalan' },
+        { emoji: '✍️', en: 'Sign', id: 'Menandatangani' },
+        { emoji: '📝', en: 'Note Down', id: 'Mencatat' },
+        { emoji: '🖊️', en: 'Pen', id: 'Menulis dengan Pena' },
+        { emoji: '✏️', en: 'Pencil', id: 'Menulis dengan Pensil' },
+        { emoji: '🖍️', en: 'Color', id: 'Mewarnai' },
+        { emoji: '📜', en: 'Record', id: 'Mencatat' },
+        { emoji: '📄', en: 'Document', id: 'Mendokumentasikan' },
+        { emoji: '📋', en: 'List', id: 'Membuat Daftar' },
+        { emoji: '📌', en: 'Pin', id: 'Menyematkan' },
+        { emoji: '📍', en: 'Mark Location', id: 'Menandai Lokasi' },
+        { emoji: '🏷️', en: 'Label', id: 'Memberi Label' },
+        { emoji: '📎', en: 'Attach', id: 'Melampirkan' },
+        { emoji: '🔗', en: 'Link', id: 'Menghubungkan' },
+        { emoji: '📢', en: 'Broadcast', id: 'Menyiarkan' },
+        { emoji: '📻', en: 'Transmit', id: 'Memancarkan' },
+        { emoji: '📡', en: 'Signal', id: 'Memberi Sinyal' },
+        { emoji: '📺', en: 'Broadcast TV', id: 'Menyiarkan TV' },
+        { emoji: '📹', en: 'Record Video', id: 'Merekam Video' },
+        { emoji: '📸', en: 'Take Photo', id: 'Mengambil Foto' },
+        { emoji: '📷', en: 'Photograph', id: 'Memotret' }
+      ],
+      emotion: [
+        { emoji: '😊', en: 'Smile', id: 'Tersenyum' },
+        { emoji: '😂', en: 'Laugh', id: 'Tertawa' },
+        { emoji: '😢', en: 'Cry', id: 'Menangis' },
+        { emoji: '🤔', en: 'Think', id: 'Berpikir' },
+        { emoji: '❤️', en: 'Love', id: 'Mencintai' },
+        { emoji: '😡', en: 'Get Angry', id: 'Marah' },
+        { emoji: '😱', en: 'Fear', id: 'Takut' },
+        { emoji: '🥰', en: 'Adore', id: 'Mengagumi' },
+        { emoji: '😤', en: 'Hate', id: 'Membenci' },
+        { emoji: '😌', en: 'Relax', id: 'Bersantai' },
+        { emoji: '😴', en: 'Feel Sleepy', id: 'Merasa Ngantuk' },
+        { emoji: '😋', en: 'Enjoy', id: 'Menikmati' },
+        { emoji: '🤗', en: 'Hug', id: 'Memeluk' },
+        { emoji: '💋', en: 'Kiss', id: 'Mencium' },
+        { emoji: '😭', en: 'Weep', id: 'Menangis Tersedu' },
+        { emoji: '😆', en: 'Giggle', id: 'Terkikik' },
+        { emoji: '🙄', en: 'Roll Eyes', id: 'Memutar Mata' },
+        { emoji: '😬', en: 'Grimace', id: 'Meringis' },
+        { emoji: '🤩', en: 'Admire', id: 'Mengagumi' },
+        { emoji: '😞', en: 'Feel Sad', id: 'Merasa Sedih' },
+        { emoji: '😃', en: 'Grin', id: 'Menyeringai' },
+        { emoji: '😄', en: 'Beam', id: 'Bersinar' },
+        { emoji: '😁', en: 'Grin Widely', id: 'Tersenyum Lebar' },
+        { emoji: '😅', en: 'Feel Relieved', id: 'Merasa Lega' },
+        { emoji: '😇', en: 'Feel Blessed', id: 'Merasa Diberkati' },
+        { emoji: '🙂', en: 'Feel Content', id: 'Merasa Puas' },
+        { emoji: '🙃', en: 'Feel Silly', id: 'Merasa Konyol' },
+        { emoji: '😉', en: 'Wink', id: 'Mengedipkan Mata' },
+        { emoji: '😌', en: 'Feel Peaceful', id: 'Merasa Damai' },
+        { emoji: '😍', en: 'Fall in Love', id: 'Jatuh Cinta' },
+        { emoji: '🥳', en: 'Celebrate', id: 'Merayakan' },
+        { emoji: '😎', en: 'Feel Cool', id: 'Merasa Keren' },
+        { emoji: '🤓', en: 'Study Hard', id: 'Belajar Keras' },
+        { emoji: '🧐', en: 'Examine', id: 'Memeriksa' },
+        { emoji: '😏', en: 'Smirk', id: 'Senyum Sinis' },
+        { emoji: '😒', en: 'Feel Bored', id: 'Merasa Bosan' },
+        { emoji: '😔', en: 'Feel Down', id: 'Merasa Sedih' },
+        { emoji: '😟', en: 'Worry', id: 'Khawatir' },
+        { emoji: '😕', en: 'Feel Confused', id: 'Merasa Bingung' },
+        { emoji: '😖', en: 'Feel Frustrated', id: 'Merasa Frustrasi' },
+        { emoji: '😫', en: 'Feel Tired', id: 'Merasa Lelah' },
+        { emoji: '😩', en: 'Feel Weary', id: 'Merasa Letih' },
+        { emoji: '🥺', en: 'Plead', id: 'Memohon' },
+        { emoji: '😠', en: 'Get Mad', id: 'Marah' },
+        { emoji: '😈', en: 'Feel Mischievous', id: 'Merasa Nakal' },
+        { emoji: '👿', en: 'Feel Evil', id: 'Merasa Jahat' },
+        { emoji: '💀', en: 'Feel Dead', id: 'Merasa Mati' },
+        { emoji: '💔', en: 'Feel Heartbroken', id: 'Patah Hati' },
+        { emoji: '💕', en: 'Feel Affectionate', id: 'Merasa Sayang' },
+        { emoji: '💖', en: 'Feel Sparkling Love', id: 'Merasa Cinta Berkilau' },
+        { emoji: '💗', en: 'Feel Growing Love', id: 'Merasa Cinta Tumbuh' },
+        { emoji: '💓', en: 'Feel Heartbeat', id: 'Merasa Jantung Berdebar' },
+        { emoji: '💞', en: 'Feel Revolving Hearts', id: 'Merasa Hati Berputar' },
+        { emoji: '😚', en: 'Give Closed Eye Kiss', id: 'Mencium Tutup Mata' },
+        { emoji: '😘', en: 'Blow Kiss', id: 'Mencium Jarak Jauh' },
+        { emoji: '😗', en: 'Kiss', id: 'Mencium' },
+        { emoji: '😙', en: 'Give Smiling Kiss', id: 'Mencium Sambil Tersenyum' },
+        { emoji: '🥲', en: 'Feel Mixed Emotions', id: 'Merasa Campur Aduk' },
+        { emoji: '🤪', en: 'Act Crazy', id: 'Bertindak Gila' },
+        { emoji: '😜', en: 'Joke Around', id: 'Bercanda' }
+      ],
+      work: [
+        { emoji: '💼', en: 'Work', id: 'Bekerja' },
+        { emoji: '📚', en: 'Study', id: 'Belajar' },
+        { emoji: '🎨', en: 'Draw', id: 'Menggambar' },
+        { emoji: '🎵', en: 'Compose Music', id: 'Menggubah Musik' },
+        { emoji: '🎮', en: 'Play', id: 'Bermain' },
+        { emoji: '🛒', en: 'Shop', id: 'Berbelanja' },
+        { emoji: '🚗', en: 'Drive', id: 'Mengemudi' },
+        { emoji: '🧑‍🏫', en: 'Teach', id: 'Mengajar' },
+        { emoji: '🧑‍⚕️', en: 'Heal', id: 'Menyembuhkan' },
+        { emoji: '🧑‍🔧', en: 'Fix', id: 'Memperbaiki' },
+        { emoji: '🧑‍💻', en: 'Type', id: 'Mengetik' },
+        { emoji: '🧑‍✈️', en: 'Fly', id: 'Terbang' },
+        { emoji: '🧑‍🚒', en: 'Rescue', id: 'Menyelamatkan' },
+        { emoji: '🧑‍🌾', en: 'Farm', id: 'Bertani' },
+        { emoji: '🧑‍🔬', en: 'Research', id: 'Meneliti' },
+        { emoji: '🧑‍⚖️', en: 'Judge', id: 'Menghakimi' },
+        { emoji: '🧑‍🎨', en: 'Create', id: 'Menciptakan' },
+        { emoji: '🧑‍🎤', en: 'Perform', id: 'Menampilkan' },
+        { emoji: '📷', en: 'Photograph', id: 'Memotret' },
+        { emoji: '🎬', en: 'Film', id: 'Merekam Film' },
+        { emoji: '📺', en: 'Watch TV', id: 'Menonton TV' },
+        { emoji: '🎧', en: 'Listen Music', id: 'Mendengar Musik' },
+        { emoji: '🎪', en: 'Entertain', id: 'Menghibur' },
+        { emoji: '🧑‍💼', en: 'Manage', id: 'Mengelola' },
+        { emoji: '💰', en: 'Pay', id: 'Membayar' },
+        { emoji: '💵', en: 'Earn', id: 'Mendapatkan' },
+        { emoji: '💳', en: 'Buy', id: 'Membeli' },
+        { emoji: '🏪', en: 'Sell', id: 'Menjual' },
+        { emoji: '📊', en: 'Present', id: 'Mempresentasikan' },
+        { emoji: '📝', en: 'Note', id: 'Mencatat' },
+        { emoji: '🖊️', en: 'Sign', id: 'Menandatangani' },
+        { emoji: '📋', en: 'Plan', id: 'Merencanakan' },
+        { emoji: '🗂️', en: 'Organize', id: 'Mengatur' },
+        { emoji: '🔔', en: 'Remind', id: 'Mengingatkan' },
+        { emoji: '📖', en: 'Learn', id: 'Belajar' },
+        { emoji: '📕', en: 'Review', id: 'Meninjau' },
+        { emoji: '📗', en: 'Memorize', id: 'Menghafal' },
+        { emoji: '📘', en: 'Understand', id: 'Memahami' },
+        { emoji: '📙', en: 'Practice', id: 'Berlatih' },
+        { emoji: '✏️', en: 'Draft', id: 'Membuat Draf' },
+        { emoji: '🖍️', en: 'Sketch', id: 'Membuat Sketsa' },
+        { emoji: '🖌️', en: 'Paint', id: 'Melukis' },
+        { emoji: '🎨', en: 'Color', id: 'Mewarnai' },
+        { emoji: '🖼️', en: 'Frame', id: 'Membingkai' },
+        { emoji: '📐', en: 'Measure', id: 'Mengukur' },
+        { emoji: '📏', en: 'Rule', id: 'Mengatur' },
+        { emoji: '✂️', en: 'Cut', id: 'Memotong' },
+        { emoji: '📌', en: 'Pin', id: 'Menyematkan' },
+        { emoji: '📍', en: 'Mark', id: 'Menandai' },
+        { emoji: '🗃️', en: 'File', id: 'Mengarsipkan' },
+        { emoji: '🗄️', en: 'Store', id: 'Menyimpan' },
+        { emoji: '📁', en: 'Folder', id: 'Mengorganisir File' },
+        { emoji: '📂', en: 'Open Folder', id: 'Membuka Folder' },
+        { emoji: '🗂️', en: 'Index', id: 'Mengindeks' },
+        { emoji: '📇', en: 'Card Index', id: 'Mengindeks Kartu' },
+        { emoji: '📈', en: 'Chart Growth', id: 'Membuat Grafik Pertumbuhan' },
+        { emoji: '📉', en: 'Chart Decline', id: 'Membuat Grafik Penurunan' },
+        { emoji: '📊', en: 'Analyze Data', id: 'Menganalisis Data' },
+        { emoji: '📆', en: 'Schedule', id: 'Menjadwalkan' },
+        { emoji: '📅', en: 'Calendar', id: 'Membuat Kalender' },
+        { emoji: '🗓️', en: 'Plan Date', id: 'Merencanakan Tanggal' },
+        { emoji: '🗒️', en: 'Notepad', id: 'Mencatat di Notepad' },
+        { emoji: '📃', en: 'Page', id: 'Membuat Halaman' },
+        { emoji: '📄', en: 'Document', id: 'Mendokumentasikan' },
+        { emoji: '📑', en: 'Bookmark', id: 'Menandai Halaman' },
+        { emoji: '🏷️', en: 'Tag', id: 'Memberi Tag' },
+        { emoji: '💼', en: 'Carry Briefcase', id: 'Membawa Tas Kerja' },
+        { emoji: '👔', en: 'Wear Tie', id: 'Memakai Dasi' },
+        { emoji: '🎓', en: 'Graduate', id: 'Lulus' },
+        { emoji: '🏆', en: 'Win', id: 'Menang' },
+        { emoji: '🥇', en: 'Get First Place', id: 'Mendapat Juara Pertama' },
+        { emoji: '🥈', en: 'Get Second Place', id: 'Mendapat Juara Kedua' },
+        { emoji: '🥉', en: 'Get Third Place', id: 'Mendapat Juara Ketiga' },
+        { emoji: '🏅', en: 'Medal', id: 'Mendapat Medali' },
+        { emoji: '🎖️', en: 'Get Military Medal', id: 'Mendapat Medali Militer' },
+        { emoji: '⭐', en: 'Star', id: 'Membintangi' },
+        { emoji: '🌟', en: 'Shine', id: 'Bersinar' }
+      ],
+      food: [
+        { emoji: '🧑‍🍳', en: 'Cook', id: 'Memasak' },
+        { emoji: '🍳', en: 'Fry', id: 'Menggoreng' },
+        { emoji: '🥘', en: 'Stew', id: 'Merebus' },
+        { emoji: '🍲', en: 'Boil', id: 'Merebus' },
+        { emoji: '🔥', en: 'Grill', id: 'Memanggang' },
+        { emoji: '🧈', en: 'Butter', id: 'Mengoleskan Mentega' },
+        { emoji: '🧂', en: 'Season', id: 'Membumbui' },
+        { emoji: '🥗', en: 'Toss', id: 'Mencampur Salad' },
+        { emoji: '🍞', en: 'Toast', id: 'Memanggang Roti' },
+        { emoji: '🧁', en: 'Bake', id: 'Memanggang Kue' },
+        { emoji: '🍝', en: 'Cook Pasta', id: 'Memasak Pasta' },
+        { emoji: '🍕', en: 'Make Pizza', id: 'Membuat Pizza' },
+        { emoji: '🥤', en: 'Sip', id: 'Menyeruput' },
+        { emoji: '🍷', en: 'Drink Wine', id: 'Minum Anggur' },
+        { emoji: '☕', en: 'Brew', id: 'Menyeduh' },
+        { emoji: '🫖', en: 'Pour Tea', id: 'Menuang Teh' },
+        { emoji: '🥛', en: 'Milk', id: 'Memerah Susu' },
+        { emoji: '🍯', en: 'Sweeten', id: 'Mempermanis' },
+        { emoji: '🧊', en: 'Cool', id: 'Mendinginkan' },
+        { emoji: '🌶️', en: 'Spice', id: 'Membumbui Pedas' },
+        { emoji: '🧄', en: 'Flavor', id: 'Memberi Rasa' },
+        { emoji: '🔪', en: 'Slice', id: 'Mengiris' },
+        { emoji: '🍴', en: 'Fork', id: 'Menyuap dengan Garpu' },
+        { emoji: '🥄', en: 'Spoon', id: 'Menyendok' },
+        { emoji: '🫗', en: 'Pour', id: 'Menuang' },
+        { emoji: '🍔', en: 'Make Burger', id: 'Membuat Burger' },
+        { emoji: '🌭', en: 'Make Hot Dog', id: 'Membuat Hot Dog' },
+        { emoji: '🌮', en: 'Make Taco', id: 'Membuat Taco' },
+        { emoji: '🌯', en: 'Wrap', id: 'Membungkus' },
+        { emoji: '🥙', en: 'Stuff Pita', id: 'Mengisi Pita' },
+        { emoji: '🥪', en: 'Make Sandwich', id: 'Membuat Sandwich' },
+        { emoji: '🍱', en: 'Pack Bento', id: 'Mengemas Bento' },
+        { emoji: '🍛', en: 'Curry', id: 'Membuat Kari' },
+        { emoji: '🍜', en: 'Make Ramen', id: 'Membuat Ramen' },
+        { emoji: '🍣', en: 'Make Sushi', id: 'Membuat Sushi' },
+        { emoji: '🍤', en: 'Fry Shrimp', id: 'Menggoreng Udang' },
+        { emoji: '🥟', en: 'Make Dumpling', id: 'Membuat Pangsit' },
+        { emoji: '🥠', en: 'Make Fortune Cookie', id: 'Membuat Kue Keberuntungan' },
+        { emoji: '🥡', en: 'Takeout', id: 'Mengambil Makanan' },
+        { emoji: '🍦', en: 'Serve Ice Cream', id: 'Menyajikan Es Krim' },
+        { emoji: '🍧', en: 'Shave Ice', id: 'Membuat Es Serut' },
+        { emoji: '🍨', en: 'Scoop Ice Cream', id: 'Menyendok Es Krim' },
+        { emoji: '🍩', en: 'Make Donut', id: 'Membuat Donat' },
+        { emoji: '🍪', en: 'Bake Cookie', id: 'Memanggang Kue' },
+        { emoji: '🎂', en: 'Bake Cake', id: 'Memanggang Kue Ulang Tahun' },
+        { emoji: '🍰', en: 'Slice Cake', id: 'Mengiris Kue' },
+        { emoji: '🧁', en: 'Frost Cupcake', id: 'Menghias Cupcake' },
+        { emoji: '🥧', en: 'Bake Pie', id: 'Memanggang Pai' },
+        { emoji: '🍫', en: 'Melt Chocolate', id: 'Melelehkan Cokelat' },
+        { emoji: '🍬', en: 'Unwrap Candy', id: 'Membuka Permen' },
+        { emoji: '🍭', en: 'Lick Lollipop', id: 'Menjilat Lolipop' },
+        { emoji: '🍮', en: 'Make Pudding', id: 'Membuat Puding' },
+        { emoji: '🍯', en: 'Drizzle Honey', id: 'Meneteskan Madu' },
+        { emoji: '🍼', en: 'Feed Baby', id: 'Memberi Makan Bayi' },
+        { emoji: '🥂', en: 'Toast', id: 'Bersulang' },
+        { emoji: '🍻', en: 'Cheers', id: 'Bersulang' },
+        { emoji: '🍺', en: 'Pour Beer', id: 'Menuang Bir' },
+        { emoji: '🍹', en: 'Mix Drink', id: 'Mencampur Minuman' },
+        { emoji: '🍸', en: 'Mix Cocktail', id: 'Mencampur Koktail' },
+        { emoji: '🥃', en: 'Pour Whiskey', id: 'Menuang Wiski' },
+        { emoji: '🍶', en: 'Pour Sake', id: 'Menuang Sake' },
+        { emoji: '🧃', en: 'Drink Juice Box', id: 'Minum Jus Kotak' },
+        { emoji: '🧉', en: 'Drink Mate', id: 'Minum Mate' },
+        { emoji: '🧋', en: 'Drink Bubble Tea', id: 'Minum Bubble Tea' },
+        { emoji: '🥤', en: 'Drink Soda', id: 'Minum Soda' },
+        { emoji: '🧊', en: 'Add Ice', id: 'Menambah Es' },
+        { emoji: '🥢', en: 'Use Chopsticks', id: 'Menggunakan Sumpit' },
+        { emoji: '🍽️', en: 'Set Table', id: 'Menata Meja' },
+        { emoji: '🥄', en: 'Stir', id: 'Mengaduk' },
+        { emoji: '🔪', en: 'Chop', id: 'Memotong' },
+        { emoji: '🥄', en: 'Ladle', id: 'Menciduk' },
+        { emoji: '🍴', en: 'Eat', id: 'Makan' }
+      ]
+    };
+
+    let activeCategory = 'all';
+    let activeLanguage = 'en';
+    let allVerbsList = [];
+
+    Object.keys(verbsData).forEach(category => {
+      verbsData[category].forEach(verb => {
+        allVerbsList.push({ ...verb, category });
+      });
+    });
+
+    function speakVerb(text, lang) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = lang === 'en' ? 'en-US' : 'id-ID';
+        speech.rate = 0.8;
+        speech.pitch = 1;
+        window.speechSynthesis.speak(speech);
+      }
+    }
+
+    function buildVerbCard(verb) {
+      const cardEl = document.createElement('div');
+      cardEl.className = 'verb-item';
+      
+      const audioEl = document.createElement('div');
+      audioEl.className = 'audio-indicator';
+      
+      const emojiEl = document.createElement('span');
+      emojiEl.className = 'emoji-icon';
+      emojiEl.textContent = verb.emoji;
+      
+      const labelEnEl = document.createElement('div');
+      labelEnEl.className = 'verb-label-en';
+      labelEnEl.textContent = verb.en;
+      
+      const labelIdEl = document.createElement('div');
+      labelIdEl.className = 'verb-label-id';
+      labelIdEl.textContent = verb.id;
+      
+      cardEl.appendChild(audioEl);
+      cardEl.appendChild(emojiEl);
+      cardEl.appendChild(labelEnEl);
+      cardEl.appendChild(labelIdEl);
+      
+      cardEl.addEventListener('click', () => {
+        const message = activeLanguage === 'en' ? verb.en : verb.id;
+        speakVerb(message, activeLanguage);
+        
+        audioEl.classList.add('active');
+        setTimeout(() => {
+          audioEl.classList.remove('active');
+        }, 2000);
+      });
+      
+      return cardEl;
+    }
+
+    function displayVerbs() {
+      const contentEl = document.getElementById('main-content');
+      contentEl.innerHTML = '';
+
+      const categoryTitles = {
+        daily: '🏠 Daily Activities',
+        movement: '🏃 Movement & Sports',
+        communication: '💬 Communication',
+        emotion: '😊 Emotions',
+        work: '💼 Work & Study',
+        food: '🍳 Food & Cooking'
+      };
+
+      if (activeCategory === 'all') {
+        Object.keys(verbsData).forEach(category => {
+          const sectionEl = document.createElement('div');
+          sectionEl.className = 'section-group';
+          
+          const headerEl = document.createElement('h2');
+          headerEl.className = 'section-header';
+          headerEl.textContent = categoryTitles[category];
+          
+          const gridEl = document.createElement('div');
+          gridEl.className = 'verbs-grid';
+          
+          verbsData[category].forEach(verb => {
+            gridEl.appendChild(buildVerbCard(verb));
+          });
+          
+          sectionEl.appendChild(headerEl);
+          sectionEl.appendChild(gridEl);
+          contentEl.appendChild(sectionEl);
+        });
+      } else {
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'section-group';
+        
+        const gridEl = document.createElement('div');
+        gridEl.className = 'verbs-grid';
+        
+        verbsData[activeCategory].forEach(verb => {
+          gridEl.appendChild(buildVerbCard(verb));
+        });
+        
+        sectionEl.appendChild(gridEl);
+        contentEl.appendChild(sectionEl);
+      }
+
+      const totalNum = activeCategory === 'all' 
+        ? allVerbsList.length 
+        : verbsData[activeCategory].length;
+      document.getElementById('stats-display').textContent = `Total: ${totalNum}+ Verbs`;
+    }
+
+    function switchCategory(category) {
+      activeCategory = category;
+      
+      const categoryNamesEn = {
+        all: 'All Verbs',
+        daily: 'Daily Activities',
+        movement: 'Movement and Sports',
+        communication: 'Communication',
+        emotion: 'Emotions',
+        work: 'Work and Study',
+        food: 'Food and Cooking'
+      };
+      
+      const categoryNamesId = {
+        all: 'Semua Kata Kerja',
+        daily: 'Aktivitas Sehari-hari',
+        movement: 'Gerakan dan Olahraga',
+        communication: 'Komunikasi',
+        emotion: 'Emosi',
+        work: 'Pekerjaan dan Belajar',
+        food: 'Makanan dan Memasak'
+      };
+      
+      const categoryName = activeLanguage === 'en' ? categoryNamesEn[category] : categoryNamesId[category];
+      speakVerb(categoryName, activeLanguage);
+      
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelector(`[data-category="${category}"]`).classList.add('active');
+      
+      displayVerbs();
+    }
+
+    function switchLanguage(lang) {
+      activeLanguage = lang;
+      
+      document.querySelectorAll('.language-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+      
+      const message = lang === 'en' ? 'English pronunciation mode' : 'Mode pengucapan Bahasa Indonesia';
+      speakVerb(message, lang);
+    }
+
+    document.querySelectorAll('.category-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        switchCategory(tab.dataset.category);
+      });
+    });
+
+    document.querySelectorAll('.language-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchLanguage(btn.dataset.lang);
+      });
+    });
+
+    async function onConfigChange(config) {
+      const titleEl = document.getElementById('app-title');
+      const subtitleEl = document.getElementById('subtitle-text');
+      const instructionEl = document.getElementById('instruction-text');
+      const footerEl = document.getElementById('footer-text');
+      
+      titleEl.textContent = config.app_title || defaultConfig.app_title;
+      subtitleEl.textContent = config.subtitle_text || defaultConfig.subtitle_text;
+      instructionEl.textContent = config.instruction_text || defaultConfig.instruction_text;
+      footerEl.textContent = config.footer_text || defaultConfig.footer_text;
+      
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      
+      document.body.style.fontFamily = `${fontFamily}, 'Inter', 'Segoe UI', sans-serif`;
+      document.querySelector('.main-wrapper').style.background = `linear-gradient(135deg, ${bgColor} 0%, ${accentColor} 100%)`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["app_title", config.app_title || defaultConfig.app_title],
+          ["subtitle_text", config.subtitle_text || defaultConfig.subtitle_text],
+          ["instruction_text", config.instruction_text || defaultConfig.instruction_text],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    displayVerbs();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9afa1e73d68d5f60',t:'MTc2NjAxMzI4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
